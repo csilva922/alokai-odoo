@@ -657,15 +657,17 @@ class ProductStockRedis(models.AbstractModel):
 class ProductProductRedisStock(models.Model):
     _name = 'product.product.redis_stock'
     _inherit = 'product.redis_stock'
+    _description = 'Product Redis Stock'
 
-    product_id = fields.Many2one('product.product', 'Product', required=True)
+    product_id = fields.Many2one('product.product', 'Product', required=True,)
 
 
 class ProductTemplateRedisStock(models.Model):
     _name = 'product.template.redis_stock'
+    _description = 'Product Template → Redis Stock'
     _inherit = 'product.redis_stock'
 
-    product_id = fields.Many2one('product.template', 'Product', required=True)
+    product_id = fields.Many2one('product.template', 'Product', required=True,)
 
 
 class ProductPublicCategory(models.Model):

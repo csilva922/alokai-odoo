@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Apaga XMLIDs antigos para recriar produtos no -u -->
+  <function model="ir.model.data" name="unlink">
+    <function model="ir.model.data" name="search"
+      eval="[[('module','=','graphql_alokai'),
+              ('name','in',[
+                'bed_canopy_four_poster',
+                'bed_canopy_four_poster_attr_color',
+                'bed_canopy_four_poster_white',
+                'bed_canopy_four_poster_black',
+                'img_bed_canopy_black_main',
+                'img_bed_canopy_black_angle',
+                'img_bed_canopy_white_main'
+              ])]]"/>
+  </function>
+</odoo>

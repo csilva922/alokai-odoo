@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+  <!-- Soltar categorias padrão do Website (se existirem) -->
+  <function eval="
+cats = []
+for xmlid in [
+    'website_sale.public_category_desks',
+    'website_sale.public_category_furnitures',
+    'website_sale.public_category_boxes',
+    'website_sale.public_category_drawers',
+    'website_sale.public_category_cabinets',
+    'website_sale.public_category_bins',
+    'website_sale.public_category_lamps',
+    'website_sale.public_category_services',
+    'website_sale.public_category_multimedia',
+]:
+    rec = env.ref(xmlid, raise_if_not_found=False)
+    if rec:
+        cats.append(rec.id)
+if cats:
+    env['product.public.category'].browse(cats).write({'parent_id': False})
+"/>
+
+  <!-- Desativar produtos demo/padrão (se existirem) -->
+  <function eval="
+pt_ids = []
+for xmlid in [
+    'product.product_product_4_product_template',
+    'website_sale.product_product_1_product_template',
+    'sale.product_product_1_product_template',
+    'product.product_product_11_product_template',
+    'product.consu_delivery_01_product_template',
+    'product.product_product_16_product_template',
+    'product.product_product_24_product_template',
+    'product.product_order_01_product_template',
+    'product.product_product_furniture_product_template',
+    'product.product_template_dining_table',
+    'product.office_combo_product_template',
+    'product.desk_organizer_product_template',
+    'product.desk_pad_product_template',
+    'delivery.product_product_delivery_product_template',
+    'product.monitor_stand_product_template',
+    'delivery.product_product_delivery_poste_product_template',
+    'product.product_product_local_delivery_product_template',
+    'product.product_product_10_product_template',
+    'product.product_product_12_product_template',
+    'product.product_product_13_product_template',
+    'product.product_product_20_product_template',
+    'product.expense_product_product_template',
+    'product.consu_delivery_03_product_template',
+    'product.product_product_6_product_template',
+    'product.product_product_7_product_template',
+    'product.product_product_8_product_template',
+    'product.product_product_22_product_template',
+    'product.product_template_acoustic_bloc_screens',
+    'product.product_product_27_product_template',
+    'product.product_delivery_01_product_template',
+    'product.product_product_9_product_template',
+    'stock.product_cable_management_box_product_template',
+    'loyalty.gift_card_product_50_product_template',
+    'loyalty.ewallet_product_50_product_template',
+    'product.product_delivery_02_product_template',
+    'product.consu_delivery_02_product_template',
+    'product.product_product_1_product_template',
+    'product.product_product_2_product_template',
+    'product.product_product_5_product_template',
+    'product.expense_hotel_product_template',
+    'product.product_product_3_product_template',
+    'sale.advance_product_0_product_template',
+]:
+    rec = env.ref(xmlid, raise_if_not_found=False)
+    if rec:
+        pt_ids.append(rec.id)
+if pt_ids:
+    env['product.template'].browse(pt_ids).write({
+        'active': False,
+        'website_published': False,
+        'sale_ok': False,
+        'purchase_ok': False,
+    })
+"/>
+
+</odoo>

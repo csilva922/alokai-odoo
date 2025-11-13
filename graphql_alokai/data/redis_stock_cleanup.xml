@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <!-- Apaga dependências para não bloquear deletes de product.template / product.product -->
+  <function eval="env.cr.execute(&quot;DELETE FROM product_product_redis_stock&quot;)"/>
+  <function eval="env.cr.execute(&quot;DELETE FROM product_template_redis_stock&quot;)"/>
+</odoo>
